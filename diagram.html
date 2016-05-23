@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Maintaining documentation based on syntax diagrams</title>
+
+  <style>
+    code {
+      color: blue;
+    }
+
+    hr {
+      width: 100%;
+      height: 1px;
+      background: #fff
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Maintaining documentation based on syntax diagrams</h1>
+
+  <h2>1 Software Requirements</h2>
+
+  <h3><a href="http://pandoc.org/" target="_blank">1.1 Pandoc</a></h3> Pandoc is a universal document converter.
+  <p/>Download the software from the Web, install it locally and create the environment variable <b>HOME_PANDOC</b> which should point to the local installation directory of <b>pandoc.exe</b>.
+
+  <h3><a href="http://bottlecaps.de/rr/ui" target="_blank">1.2 Railroad Diagram Generator</a></h3> This is a web-based tool for creating syntax diagrams, also known as railroad diagrams, from context-free grammars specified in EBNF.
+
+  <h3><a href="http://gnuwin32.sourceforge.net/packages/sed.htm/" target="_blank">1.3 sed</a></h3> sed (stream editor) is a Unix utility that parses and transforms text.
+  <p/>Download the software from the Web, install it locally and create the environment variable <b>HOME_SED</b> which should point to the local installation directory of <b>sed.exe</b>.
+
+  <hr/>
+
+  <h2>2 Creating the EBNF file</h2> The EBNF file <b>Syntax Diagram.ebnf</b> has to be created manually based on the grammar rules in file <b>sqlparse.yrl</b>.
+  <p/> The original grammar rules should be included as a comment. See the following example:
+  <p/>
+  <pre>
+  <code>
+    /* =============================================================================
+    ordering_spec -> scalar_exp opt_asc_desc
+
+    opt_asc_desc -> '$empty'
+    opt_asc_desc -> ASC
+    opt_asc_desc -> DESC
+
+    query_exp -> query_term
+    query_exp -> query_exp UNION query_term
+    query_exp -> query_exp UNION ALL query_term
+    query_exp -> query_exp INTERSECT query_term
+    query_exp -> query_exp MINUS query_term
+    ----------------------------------------------------------------------------- */
+
+    ordering_spec ::= scalar_exp ('ASC' | 'DESC')? (',' scalar_exp ('ASC' | 'DESC')?)*
+
+    query_exp ::= query_term ((('ALL'? 'UNION') | 'INTERSECT' | 'MINUS') query_term)*
+	</code>
+</pre>
+
+  <hr/>
+
+  <h2>3 Creating the syntax diagram</h2>
+
+  <ol>
+    <li>Start the <a href="http://bottlecaps.de/rr/ui" target="_blank">Railroad Diagram Generator</a> in a broser window.</li>
+    <li>Copy the content of the file <b>Syntax Diagram.ebnf</b> into the tab <b>Edit Grammar</b>.</li>
+    <li>Switch to the tab <b>View Diagram</b>.</li>
+    <li>Download the diagram with the <b>PNG</b> option.</li>
+    <li>Unpack the zip file in the download directory.</li>
+    <li>Rename the file <b>index.html</b> to <b>Syntax Diagram.html</b> and copy it to the root directory of <b>sqlparse.wiki</b>.</li>
+    <li>Copy the modified <b>PNG</b> files from the diagram subdirectory in the download folder to the subdirectory diagram in the root directory of <b>sqlparse.wiki</b>.</li>
+  </ol>
+
+  <hr/>
+
+  <h2>4 Creating the markup page Syntax Diagram.md</h2> Execute the script <b>diagram.bat</b> from the <b>sqlparse.wiki</b> directory.
+
+  <hr/>
+
+</body>
+
+</html>
